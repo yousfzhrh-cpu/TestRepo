@@ -1,5 +1,6 @@
 import 'package:flutter/widget_previews.dart';
 import 'package:flutter/material.dart';
+import 'block.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,19 +17,22 @@ class MyApp extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           title: const Text('My First Flutter App'),
-          backgroundColor: Colors.blue,
+          backgroundColor: const Color.fromARGB(255, 6, 39, 66),
           foregroundColor: Colors.white,
         ),
-        body: const Center(
-          child: Text(
-            'Hello, Flutter!',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+   
+body: Center(
+  child: Block(
+    name: 'Lionel Messi',
+    image: 'assets/football.png',
+    age: 39,
+    club: 'Inter Miami',
+    goals: 850,
+    assists: 380,
+  ),
+),
+
         ),
-      ),
     );
   }
 }
