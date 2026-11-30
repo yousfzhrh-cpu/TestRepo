@@ -1,113 +1,63 @@
 
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
 class Block extends StatelessWidget {
-  const Block({
+  const Block(
+    this.title,
+    this.image, {
     super.key,
-    required this.name,
-    required this.image,
-    required this.age,
-    required this.club,
-    required this.goals,
-    required this.assists,
+    required this.colour,
+    this.number = 0,
   });
 
-  final String name;
+  final String title;
   final String image;
-  final int age;
-  final String club;
-  final int goals;
-  final int assists;
+  final Color colour;
+  final int number;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 320,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(12),
+
       decoration: BoxDecoration(
-        color: Colors.blue,
-        borderRadius: BorderRadius.circular(20),
+        color: colour,
+        borderRadius: BorderRadius.circular(12),
       ),
+
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Image
           ClipRRect(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(8),
             child: Image.asset(
               image,
-              width: 180,
-              height: 180,
-              fit: BoxFit.cover,
-            ),
-          ),
-
-          const SizedBox(height: 15),
-
-          Text(
-            name,
-            style: const TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
+              width: double.infinity,
+              height: 130,
+              fit: BoxFit.contain,
             ),
           ),
 
           const SizedBox(height: 10),
 
+          // Title
           Text(
-            'Age: $age',
+            title,
             style: const TextStyle(
-              fontSize: 18,
-              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
             ),
           ),
 
+          const SizedBox(height: 8),
+
+          // Number
           Text(
-            'Club: $club',
+            "$number",
             style: const TextStyle(
-              fontSize: 18,
-              color: Colors.white,
+              fontSize: 16,
             ),
-          ),
-
-          const Divider(color: Colors.white),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Column(
-                children: [
-                  Text(
-                    '$goals',
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const Text(
-                    'Goals',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ],
-              ),
-              Column(
-                children: [
-                  Text(
-                    '$assists',
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const Text(
-                    'Assists',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ],
-              ),
-            ],
           ),
         ],
       ),
